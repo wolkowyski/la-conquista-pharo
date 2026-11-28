@@ -7,6 +7,7 @@ Made by **Los Imaginadores**: Juan Manuel Giraudo, María Eugenia Sánchez, Ulis
 ![Pharo 9](https://img.shields.io/badge/Pharo-9.0-3E9FDA)
 ![Smalltalk](https://img.shields.io/badge/language-Smalltalk-orange)
 ![Paradigm](https://img.shields.io/badge/paradigm-object--oriented-6f42c1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > The game, the code and the docs are in Spanish. This README is in English.
 
@@ -165,3 +166,11 @@ This is the project exactly as it was submitted in November 2024, and some parts
 Everyone took part in designing and programming the game. As the paper's bibliography notes, ChatGPT helped write the question banks and the Morphic interface.
 
 Professor: Rubén Bernal. Universidad Tecnológica Nacional, Facultad Regional Resistencia.
+
+## License
+
+[MIT](LICENSE) © 2024 Los Imaginadores.
+
+---
+
+Part of [Braian Wolkowyski](https://github.com/wolkowyski)'s portfolio.
