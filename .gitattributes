@@ -2,3 +2,6 @@ fileouts/*.st -text
 assets/temas/*.txt -text
 *.pdf binary
 *.png binary
+
+# Pharo sources (.st) are Smalltalk; without this GitHub reports "StringTemplate"
+*.st linguist-language=Smalltalk
