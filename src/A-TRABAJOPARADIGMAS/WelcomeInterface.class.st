@@ -10,7 +10,7 @@ Class {
 { #category : #'as yet unclassified' }
 WelcomeInterface class >> configureMatrix [
     dimension := UIManager default request: 'Escribe la dimensión de la matriz (ejemplo: 3 para 3x3):'.
-    dimension := dimension asInteger ifNil: [ 3 ]. "Valor por defecto si no ingresa nada"
+    dimension := (dimension ifNil: [ '' ]) asInteger ifNil: [ 3 ]. "Valor por defecto si no ingresa nada o cancela"
     (dimension isInteger and: [dimension > 0]) ifTrue: [
         self setMatrixDimension: dimension.
         UIManager default inform: 'Configuración actualizada: ', dimension asString, 'x', dimension asString.

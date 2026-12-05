@@ -104,8 +104,8 @@ Tablero >> iniciarDuelo [
         ].
 
         "Permite que el atacante elija a quien desafiar"
-        tmp := (UIManager default request: 'Ingresa el número del jugador a desafiar') asInteger.
-        (tmp between: 1 and: posiblesDefensores size) ifFalse: [
+        tmp := self pedirNumero: 'Ingresa el número del jugador a desafiar'.
+        (tmp notNil and: [ tmp between: 1 and: posiblesDefensores size ]) ifFalse: [
             Transcript show: 'Selección inválida. Turno terminado.'; cr.
             seguirJugando := false.
             ^ self
@@ -134,7 +134,7 @@ Tablero >> iniciarDuelo [
 
             "Controla el tiempo de respuesta"
             inicioTurno := Time millisecondClockValue.
-            respuestaUsuario := (UIManager default request: 'Ingresa el número de la respuesta') asInteger.
+            respuestaUsuario := self pedirNumero: 'Ingresa el número de la respuesta'.
             finTurno := Time millisecondClockValue.
             tiempoConsumido := (finTurno - inicioTurno) // 1000. "Tiempo en segundos"
             jugadorActual asignarTiempo: (jugadorActual tiempoRestante - tiempoConsumido).
@@ -190,7 +190,7 @@ Tablero >> iniciarDuelo [
         Transcript show: 'El jugador ', ganador idjugador printString, ' puede:'; cr.
         Transcript show: '1) Retar a otro jugador cercano'; cr.
         Transcript show: '2) Pasar el turno'; cr.
-        tmp := (UIManager default request: 'Ingresa tu elección') asInteger.
+        tmp := self pedirNumero: 'Ingresa tu elección'.
         (tmp = 1) ifTrue: [
             "Si el ganador sigue jugando"
             atacante := ganador.
@@ -267,6 +267,21 @@ Tablero >> jugadoresCercanosPara: arg1 [
 Tablero >> listaJugadores [
 
 	^ listaJugadores
+]
+
+{ #category : #public }
+Tablero >> numeroIngresado: unTexto [
+	"El número que escribió el jugador, o nil si canceló el diálogo (unTexto es nil)
+	o escribió algo que no es un número. Antes se usaba asInteger directamente y
+	cancelar rompía el juego con 'nil doesNotUnderstand'."
+
+	^ unTexto ifNotNil: [ :texto | texto trimBoth asInteger ]
+]
+
+{ #category : #public }
+Tablero >> pedirNumero: unMensaje [
+
+	^ self numeroIngresado: (UIManager default request: unMensaje)
 ]
 
 { #category : #public }
