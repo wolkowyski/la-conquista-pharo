@@ -1,0 +1,26 @@
+La Conquista - Pharo 9 (Windows x64)
+====================================
+
+Juego de preguntas por territorios hecho en Pharo (Smalltalk) para
+Paradigmas de Programacion, UTN FRRe 2024. Grupo: Los Imaginadores.
+Codigo fuente: https://github.com/wolkowyski/la-conquista-pharo
+
+Como jugar
+----------
+1. Descomprimi la carpeta donde quieras (no hace falta instalar nada).
+2. Doble clic en Jugar.bat.
+3. En el menu, clic en "Iniciar Juego" y segui los cuadros de dialogo.
+   Abri el Transcript (Ctrl+O y despues Ctrl+T) para ver las preguntas,
+   los relojes y quien gana cada duelo.
+
+Notas
+-----
+- Si Windows SmartScreen avisa al abrir Pharo.exe, elegi "Mas
+  informacion" > "Ejecutar de todas formas" (el ejecutable no esta
+  firmado).
+- Si cancelas un cuadro de dialogo o escribis algo que no es un
+  numero, cuenta como una eleccion invalida (o una respuesta
+  incorrecta) en lugar de cortar el juego.
+- Incluye la maquina virtual oficial de Pharo 9.0.22 y una imagen de
+  Pharo 9.0 (ambas con licencia MIT, https://pharo.org). El zip lo arma
+  GitHub Actions con scripts/construir.sh.

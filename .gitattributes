@@ -5,3 +5,7 @@ assets/temas/*.txt -text
 
 # Pharo sources (.st) are Smalltalk; without this GitHub reports "StringTemplate"
 *.st linguist-language=Smalltalk
+
+# Archivos que se abren en Windows
+scripts/windows/* text eol=crlf
+scripts/*.sh text eol=lf

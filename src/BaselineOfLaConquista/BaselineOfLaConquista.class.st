@@ -7,5 +7,8 @@ Class {
 { #category : #baselines }
 BaselineOfLaConquista >> baseline: spec [
 	<baseline>
-	spec for: #common do: [ spec package: 'A-TRABAJOPARADIGMAS' ]
+	spec for: #common do: [ 
+		spec
+			package: 'A-TRABAJOPARADIGMAS';
+			package: 'A-TRABAJOPARADIGMAS-Tests' with: [ spec requires: #( 'A-TRABAJOPARADIGMAS' ) ] ]
 ]

@@ -1,0 +1,68 @@
+name: CI
+
+# Builds the playable Windows zip from src/ (with the SUnit tests) on every push
+# and pull request, then opens it on Windows. Pushing a tag such as v1.1 also
+# publishes the zip in a draft release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Image, tests and zip
+        run: bash scripts/construir.sh build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LaConquista-Windows-x64
+          path: build/LaConquista-Windows-x64.zip
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: LaConquista-Windows-x64
+      - name: The zip opens on Windows with the menu and the 16 themes
+        shell: pwsh
+        run: |
+          Expand-Archive LaConquista-Windows-x64.zip .
+          Set-Location LaConquista
+          $check = "| menu | menu := World submorphs detect: [ :m | m isSystemWindow ]. { Tablero new listaJugadores size. menu label. menu extent }"
+          $out = (& .\vm\PharoConsole.exe LaConquista.image eval $check) -join "`n"
+          $out
+          # Pharo prints the array as {16. '- L A   C O N Q U I S T A -'. (800.0@600.0)}
+          if ($out -notmatch "\{16\. '- L A   C O N Q U I S T A -'\. \(800\.0@600\.0\)\}") { throw "Unexpected image state" }
+      - name: Cancelling a dialog ends the turn instead of breaking the game
+        shell: pwsh
+        working-directory: LaConquista
+        run: |
+          # Without a display every dialog answers nil, the same as pressing Cancel
+          $duel = "[ Tablero new iniciarDuelo. 'sin error' ] on: Error do: [ :e | 'ERROR: ' , e description ]"
+          $out = (& .\vm\PharoConsole.exe LaConquista.image eval $duel) -join "`n"
+          $out
+          if ($out -notmatch "'sin error'") { throw "The duel broke on a cancelled dialog" }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: LaConquista-Windows-x64
+      - run: sha256sum LaConquista-Windows-x64.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          files: |
+            LaConquista-Windows-x64.zip
+            SHA256SUMS.txt
